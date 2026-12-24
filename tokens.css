@@ -1,0 +1,64 @@
+/* Shared light-mode tokens for the five lim792 sites. Do not fork values per site. */
+:root {
+  color-scheme: light;
+
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --surface-muted: #F3F3F0;
+  --surface-hover: #F7F7F4;
+  --border: #E6E5E0;
+  --border-strong: #D4D3CD;
+
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #6B6B73;
+  --text-faint: #8A8A93;
+
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: #EEF0FF;
+  --accent-soft-text: #4338CA;
+  --primary: #18181B;
+  --primary-hover: #2E2E33;
+
+  --true: #166534;
+  --true-bg: #E8F6EC;
+  --false: #B42318;
+  --false-bg: #FDECEA;
+  --warning: #B45309;
+  --warning-bg: #FEF3E2;
+  --neutral: #475569;
+  --neutral-bg: #EEF1F5;
+  --info: #1E40AF;
+  --info-bg: #EFF4FF;
+
+  --cat-text: #1D4ED8;
+  --cat-text-bg: #EAF0FE;
+  --cat-voice: #7E22CE;
+  --cat-voice-bg: #F5ECFE;
+  --cat-image: #C2410C;
+  --cat-image-bg: #FFF1E8;
+  --cat-video: #0F766E;
+  --cat-video-bg: #E6F6F4;
+  --cat-multi: #BE185D;
+  --cat-multi-bg: #FDECF3;
+
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgb(24 24 27 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.05), 0 2px 8px rgb(24 24 27 / 0.04);
+  --shadow-md: 0 4px 12px rgb(24 24 27 / 0.06), 0 12px 32px rgb(24 24 27 / 0.06);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-h: 60px;
+  --container: 1120px;
+}

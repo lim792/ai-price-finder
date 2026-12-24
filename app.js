@@ -16,13 +16,28 @@
   const els = {
     banner: document.getElementById("example-banner"),
     lastChecked: document.getElementById("last-checked"),
+    footerLastChecked: document.getElementById("footer-last-checked"),
+    offerCount: document.getElementById("offer-count"),
     strip: document.getElementById("cheapest-strip"),
     family: document.getElementById("family-filter"),
     search: document.getElementById("search"),
+    searchClear: document.getElementById("search-clear"),
     statusLine: document.getElementById("status-line"),
     results: document.getElementById("results"),
     tabs: [...document.querySelectorAll('[role="tab"]')],
     ratios: [...document.querySelectorAll('input[name="ratio"]')],
+    reset: document.getElementById("reset-filters"),
+    header: document.getElementById("site-header"),
+    projectsToggle: document.getElementById("projects-toggle"),
+    projectsMenu: document.getElementById("projects-menu"),
+    toolbar: document.querySelector(".toolbar"),
+    filtersToggle: document.getElementById("filters-toggle"),
+    filtersClose: document.getElementById("filters-close"),
+    filterBackdrop: document.getElementById("filter-backdrop"),
+    statOffers: document.getElementById("stat-offers"),
+    statModels: document.getElementById("stat-models"),
+    statProviders: document.getElementById("stat-providers"),
+    statFamilies: document.getElementById("stat-families"),
   };
 
   function isNumber(value) {
@@ -40,6 +55,13 @@
   function formatInt(value) {
     if (!isNumber(value)) return "—";
     return new Intl.NumberFormat("en-GB").format(value);
+  }
+
+  function unpublished(value) {
+    if (value === null || value === undefined || value === "") {
+      return `<span class="unpublished">Not published</span>`;
+    }
+    return escapeHtml(value);
   }
 
   function parseDate(value) {
@@ -96,6 +118,10 @@
       .join(" ")
       .toLowerCase();
     return hay.includes(q);
+  }
+
+  function filtersActive() {
+    return state.category !== "All" || state.family !== "All" || Boolean(state.query.trim());
   }
 
   function rankOffers(offers, ratio) {
@@ -177,20 +203,45 @@
       .replaceAll('"', "&quot;");
   }
 
-  function renderLastChecked() {
-    if (state.usingDemo) {
-      els.lastChecked.textContent = "Last checked: waiting for the first live run";
-      return;
-    }
-    if (!state.status.last_checked) {
-      els.lastChecked.textContent = "Last checked: not yet";
-      return;
-    }
+  function categoryClass(category) {
+    if (category === "Text") return "cat-text";
+    if (category === "Speech-to-text" || category === "Text-to-speech") return "cat-voice";
+    if (category === "Image") return "cat-image";
+    if (category === "Video") return "cat-video";
+    return "";
+  }
+
+  function formatCheckedLabel() {
+    if (state.usingDemo) return "Last checked: waiting for the first live run";
+    if (!state.status.last_checked) return "Last checked: not yet";
     const date = new Date(state.status.last_checked);
-    const label = Number.isNaN(date.getTime())
-      ? state.status.last_checked
-      : date.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-    els.lastChecked.textContent = `Last checked: ${label}`;
+    if (Number.isNaN(date.getTime())) return `Last checked: ${state.status.last_checked}`;
+    const label = date.toLocaleString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Kolkata",
+    });
+    return `Last checked ${label} IST`;
+  }
+
+  function renderLastChecked() {
+    const label = formatCheckedLabel();
+    els.lastChecked.textContent = label;
+    els.footerLastChecked.textContent = label;
+  }
+
+  function renderStats() {
+    const models = new Set(state.offers.map((offer) => offer.model).filter(Boolean));
+    const providers = new Set(state.offers.map((offer) => offer.provider).filter(Boolean));
+    const families = new Set(state.offers.map((offer) => offer.model_family).filter(Boolean));
+    els.statOffers.textContent = formatInt(state.offers.length);
+    els.statModels.textContent = formatInt(models.size);
+    els.statProviders.textContent = formatInt(providers.size);
+    els.statFamilies.textContent = formatInt(families.size);
+    els.offerCount.textContent = `${state.offers.length} offer${state.offers.length === 1 ? "" : "s"}`;
   }
 
   function renderStrip() {
@@ -203,14 +254,16 @@
         return `<article class="strip-card">
           <p class="family">${escapeHtml(family)}</p>
           <h3>Awaiting prices</h3>
-          <p class="muted">${reason}</p>
+          <p class="model-name">${reason}</p>
         </article>`;
       }
       return `<article class="strip-card">
+        <span class="badge badge-true"><span class="dot"></span>Lowest</span>
         <p class="family">${escapeHtml(family)}</p>
         <h3>${escapeHtml(best.offer.provider)}</h3>
-        <p class="price">${formatUsd(best.price)} <span class="muted">/ 1M blended</span></p>
-        <p class="muted">${escapeHtml(best.offer.model)}</p>
+        <p class="price">${formatUsd(best.price)} <span>/ 1M blended</span></p>
+        <p class="model-name">${escapeHtml(best.offer.model)}</p>
+        <p class="checked">Checked ${escapeHtml(best.offer.checked || "—")}</p>
       </article>`;
     }).join("");
   }
@@ -231,7 +284,7 @@
     }
     const unit = offer.category === "Text" ? "per 1M blended" : offer.pricing.unit;
     const delta = percentAbove(price, lowest);
-    const lowestBadge = price === lowest ? `<span class="badge">Lowest price</span>` : "";
+    const lowestBadge = price === lowest ? `<span class="badge badge-cheapest"><span class="dot"></span>Cheapest</span>` : "";
     const deltaText =
       isNumber(delta) && delta > 0 ? `<div class="delta">${delta.toFixed(1)}% above lowest</div>` : "";
     return `<div class="money">${formatUsd(price)}</div>
@@ -243,9 +296,16 @@
   function detailPrice(offer) {
     const p = offer.pricing || {};
     if (offer.category === "Text") {
-      return `In ${formatUsd(p.input_usd)} · Out ${formatUsd(p.output_usd)} · Cached ${formatUsd(p.cached_input_usd)}`;
+      const cached = isNumber(p.cached_input_usd) ? formatUsd(p.cached_input_usd) : "Not published";
+      return `In ${formatUsd(p.input_usd)} · Out ${formatUsd(p.output_usd)} · Cached ${cached}`;
     }
     return `${formatUsd(p.flat_usd)} ${escapeHtml(p.unit || "")}`;
+  }
+
+  function sourceLink(offer) {
+    return offer.pricing_url
+      ? `<a class="source-link" href="${escapeHtml(offer.pricing_url)}" rel="noopener noreferrer">Pricing ↗</a>`
+      : `<span class="unpublished">Not published</span>`;
   }
 
   function renderTable(rows, lowest, category) {
@@ -258,19 +318,15 @@
           <td>
             <span class="provider-name">${escapeHtml(offer.provider)}</span>
             <span class="provider-type">${escapeHtml(offer.provider_type || "")}</span>
-            ${stale ? `<span class="badge stale">Possibly stale</span>` : ""}
+            ${stale ? `<span class="badge badge-stale"><span class="dot"></span>Possibly stale</span>` : ""}
           </td>
-          <td>${priceCell(offer, price, lowest)}</td>
-          <td class="money">${detailPrice(offer)}</td>
-          <td>${category === "Text" ? formatInt(offer.context_window_tokens) : "—"}</td>
-          <td>${escapeHtml(offer.quantisation || "—")}</td>
-          <td class="notes">${escapeHtml(offer.pricing?.notes || "—")}</td>
+          <td class="num">${priceCell(offer, price, lowest)}</td>
+          <td class="num"><div class="money listed-price">${detailPrice(offer)}</div></td>
+          <td class="num">${category === "Text" ? (isNumber(offer.context_window_tokens) ? formatInt(offer.context_window_tokens) : unpublished(null)) : "—"}</td>
+          <td>${unpublished(offer.quantisation)}</td>
+          <td class="notes">${unpublished(offer.pricing?.notes)}</td>
           <td class="checked-date">${escapeHtml(offer.checked || "—")}</td>
-          <td>${
-            offer.pricing_url
-              ? `<a class="source-link" href="${escapeHtml(offer.pricing_url)}" rel="noopener noreferrer">Pricing</a>`
-              : "—"
-          }</td>
+          <td>${sourceLink(offer)}</td>
         </tr>`;
       })
       .join("");
@@ -285,18 +341,14 @@
             isNumber(price) ? ` · Rank ${index + 1}` : " · Unranked"
           }</p>
           ${priceCell(offer, price, lowest)}
-          ${stale ? `<span class="badge stale">Possibly stale</span>` : ""}
+          ${stale ? `<span class="badge badge-stale"><span class="dot"></span>Possibly stale</span>` : ""}
           <dl class="offer-meta">
             <div><dt>Listed price</dt><dd class="money">${detailPrice(offer)}</dd></div>
-            <div><dt>Context</dt><dd>${category === "Text" ? formatInt(offer.context_window_tokens) : "—"}</dd></div>
-            <div><dt>Quantisation</dt><dd>${escapeHtml(offer.quantisation || "—")}</dd></div>
+            <div><dt>Context</dt><dd>${category === "Text" ? (isNumber(offer.context_window_tokens) ? formatInt(offer.context_window_tokens) : unpublished(null)) : "—"}</dd></div>
+            <div><dt>Quantisation</dt><dd>${unpublished(offer.quantisation)}</dd></div>
             <div><dt>Checked</dt><dd class="checked-date">${escapeHtml(offer.checked || "—")}</dd></div>
-            <div><dt>Notes</dt><dd>${escapeHtml(offer.pricing?.notes || "—")}</dd></div>
-            <div><dt>Source</dt><dd>${
-              offer.pricing_url
-                ? `<a class="source-link" href="${escapeHtml(offer.pricing_url)}" rel="noopener noreferrer">Pricing</a>`
-                : "—"
-            }</dd></div>
+            <div><dt>Notes</dt><dd>${unpublished(offer.pricing?.notes)}</dd></div>
+            <div><dt>Source</dt><dd>${sourceLink(offer)}</dd></div>
           </dl>
         </article>`;
       })
@@ -304,24 +356,13 @@
 
     return `<div class="table-wrap">
       <table>
-        <colgroup>
-          <col style="width: 6%" />
-          <col style="width: 14%" />
-          <col style="width: 14%" />
-          <col style="width: 16%" />
-          <col style="width: 9%" />
-          <col style="width: 10%" />
-          <col style="width: 16%" />
-          <col style="width: 9%" />
-          <col style="width: 6%" />
-        </colgroup>
         <thead>
           <tr>
             <th scope="col">Rank</th>
             <th scope="col">Provider</th>
-            <th scope="col">Compared price</th>
-            <th scope="col">Listed price</th>
-            <th scope="col">Context</th>
+            <th scope="col" class="num">Compared price</th>
+            <th scope="col" class="num">Listed price</th>
+            <th scope="col" class="num">Context</th>
             <th scope="col">Quantisation</th>
             <th scope="col">Notes</th>
             <th scope="col">Checked</th>
@@ -377,12 +418,15 @@
         return a.cost - b.cost;
       });
     const lowest = rows.find((row) => isNumber(row.cost))?.cost ?? null;
+    const highest = rows.reduce((max, row) => (isNumber(row.cost) && row.cost > max ? row.cost : max), 0);
     calc.querySelector("[data-calc-results]").innerHTML = rows
       .map(({ offer, cost }) => {
         const lowestClass = isNumber(cost) && cost === lowest ? "lowest" : "";
+        const width = isNumber(cost) && highest > 0 ? Math.max(6, (cost / highest) * 100) : 0;
         return `<div class="calc-row ${lowestClass}">
           <span>${escapeHtml(offer.provider)}</span>
           <strong class="money">${isNumber(cost) ? `${formatUsd(cost, 2)} / month` : "Incomplete pricing"}</strong>
+          <div class="calc-bar" aria-hidden="true"><span style="width:${width}%"></span></div>
         </div>`;
       })
       .join("");
@@ -414,10 +458,10 @@
       <div class="model-head">
         <div>
           <h2>${escapeHtml(model)}</h2>
-          <div class="chips">
-            <span class="chip">${escapeHtml(family || "Unknown family")}</span>
-            <span class="chip">${escapeHtml(category)}</span>
-            <span class="chip">${offers.length} offer${offers.length === 1 ? "" : "s"}</span>
+          <div class="badge-row">
+            <span class="badge">${escapeHtml(family || "Unknown family")}</span>
+            <span class="badge ${categoryClass(category)}">${escapeHtml(category)}</span>
+            <span class="badge">${offers.length} offer${offers.length === 1 ? "" : "s"}</span>
           </div>
         </div>
       </div>
@@ -435,9 +479,17 @@
     els.statusLine.textContent = `${filtered.length} offer${filtered.length === 1 ? "" : "s"} across ${groups.length} model${
       groups.length === 1 ? "" : "s"
     } in ${categoryLabel}.`;
+    els.reset.hidden = !filtersActive();
+    els.searchClear.hidden = !state.query;
 
     if (!groups.length) {
-      els.results.innerHTML = `<div class="empty">No offers match these filters.</div>`;
+      els.results.innerHTML = `<div class="empty">
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h2>No offers match these filters</h2>
+        <p>Try a different family, modality or search term.</p>
+        <button type="button" class="btn btn-secondary" data-reset-filters>Reset filters</button>
+      </div>`;
+      els.results.querySelector("[data-reset-filters]")?.addEventListener("click", resetFilters);
       return;
     }
 
@@ -456,6 +508,7 @@
   function render() {
     els.banner.hidden = !state.usingDemo;
     renderLastChecked();
+    renderStats();
     renderStrip();
     renderFamilyOptions();
     renderResults();
@@ -469,6 +522,21 @@
       tab.tabIndex = selected ? 0 : -1;
     }
     renderResults();
+  }
+
+  function resetFilters() {
+    state.category = "All";
+    state.family = "All";
+    state.query = "";
+    els.search.value = "";
+    els.family.value = "All";
+    setCategory("All");
+  }
+
+  function closeFilters() {
+    els.toolbar.classList.remove("is-open");
+    els.filtersToggle.setAttribute("aria-expanded", "false");
+    els.filterBackdrop.hidden = true;
   }
 
   function bindEvents() {
@@ -496,6 +564,15 @@
       renderResults();
     });
 
+    els.searchClear.addEventListener("click", () => {
+      state.query = "";
+      els.search.value = "";
+      els.search.focus();
+      renderResults();
+    });
+
+    els.reset.addEventListener("click", resetFilters);
+
     for (const radio of els.ratios) {
       radio.addEventListener("change", () => {
         if (!radio.checked) return;
@@ -504,6 +581,26 @@
         renderResults();
       });
     }
+
+    els.projectsToggle.addEventListener("click", () => {
+      const open = els.projectsMenu.hidden;
+      els.projectsMenu.hidden = !open;
+      els.projectsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    els.filtersToggle.addEventListener("click", () => {
+      const open = !els.toolbar.classList.contains("is-open");
+      els.toolbar.classList.toggle("is-open", open);
+      els.filtersToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      els.filterBackdrop.hidden = !open;
+    });
+
+    els.filterBackdrop.addEventListener("click", closeFilters);
+    els.filtersClose.addEventListener("click", closeFilters);
+
+    window.addEventListener("scroll", () => {
+      els.header.classList.toggle("is-scrolled", window.scrollY > 4);
+    }, { passive: true });
   }
 
   async function loadJson(path) {
@@ -527,8 +624,13 @@
       }
       render();
     } catch (error) {
-      els.results.innerHTML = `<div class="error">Could not load price data. Serve this folder over HTTP, for example with <code>python3 -m http.server</code>.</div>`;
+      els.results.innerHTML = `<div class="error">
+        <h2>Could not load price data</h2>
+        <p>Serve this folder over HTTP, for example with <code>python3 -m http.server</code>.</p>
+        <button type="button" class="btn btn-secondary" onclick="location.reload()">Try again</button>
+      </div>`;
       els.lastChecked.textContent = "Last checked: unavailable";
+      els.footerLastChecked.textContent = "Last checked: unavailable";
       console.error(error);
     }
   }
