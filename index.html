@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Price Finder — who serves each AI model cheapest</title>
+    <meta
+      name="description"
+      content="Compare inference providers and API gateways for DeepSeek, Kimi, GLM and more, including audio, image and video models. Updated daily from official pricing pages."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to prices</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <img class="brand-mark" src="favicon.svg" width="40" height="40" alt="" />
+          <div>
+            <p class="eyebrow">Inference market board</p>
+            <h1>AI Price Finder</h1>
+            <p class="tagline">Who serves each AI model cheapest, updated daily</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <p class="built-with">Built with Grok</p>
+          <p class="last-checked" id="last-checked">Last checked: loading…</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="example-banner" class="example-banner" hidden>
+      <div class="wrap">
+        <strong>Example data.</strong>
+        Live prices have not been published yet. The figures below are fictional
+        and exist only so the layout can be previewed. Real offers will appear
+        after the daily check writes <code>data/prices.json</code>.
+      </div>
+    </div>
+
+    <main id="main" class="wrap">
+      <section class="strip" aria-labelledby="strip-heading">
+        <div class="section-head">
+          <h2 id="strip-heading">Cheapest right now</h2>
+          <p>Lowest blended text price for the three headline families, using the current input:output ratio.</p>
+        </div>
+        <div class="strip-grid" id="cheapest-strip"></div>
+      </section>
+
+      <section class="controls" aria-labelledby="filters-heading">
+        <h2 id="filters-heading" class="visually-hidden">Filters</h2>
+
+        <div class="tablist" role="tablist" aria-label="Model category">
+          <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="results" data-category="All">All</button>
+          <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="results" data-category="Text">Text</button>
+          <button type="button" role="tab" id="tab-stt" aria-selected="false" aria-controls="results" data-category="Speech-to-text">Speech-to-text</button>
+          <button type="button" role="tab" id="tab-tts" aria-selected="false" aria-controls="results" data-category="Text-to-speech">Text-to-speech</button>
+          <button type="button" role="tab" id="tab-image" aria-selected="false" aria-controls="results" data-category="Image">Image</button>
+          <button type="button" role="tab" id="tab-video" aria-selected="false" aria-controls="results" data-category="Video">Video</button>
+        </div>
+
+        <div class="control-row">
+          <label class="field">
+            <span>Model family</span>
+            <select id="family-filter">
+              <option value="All">All families</option>
+            </select>
+          </label>
+          <label class="field grow">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="Model, family or provider" autocomplete="off" />
+          </label>
+          <fieldset class="ratio-field">
+            <legend>Text blend (input:output)</legend>
+            <div class="ratio-options" role="radiogroup" aria-label="Blended price ratio">
+              <label><input type="radio" name="ratio" value="1:1" /> 1:1</label>
+              <label><input type="radio" name="ratio" value="3:1" checked /> 3:1</label>
+              <label><input type="radio" name="ratio" value="10:1" /> 10:1</label>
+              <label><input type="radio" name="ratio" value="input" /> Input only</label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <p class="status-line" id="status-line" role="status"></p>
+
+      <section id="results" class="results" aria-live="polite"></section>
+
+      <section class="method" aria-labelledby="method-heading">
+        <h2 id="method-heading">How prices are compared</h2>
+        <ul>
+          <li>Text models are ranked by a blended price per 1M tokens. The default mix is 3 input tokens for every 1 output token.</li>
+          <li>Audio, image and video offers are ranked by flat price, and only against other offers that use the same unit.</li>
+          <li>Quantisation, context window and notes are shown because a cheaper host may not be serving the same weights.</li>
+          <li>Offers checked more than 7 days ago are marked as possibly stale. The provider’s pricing page is the source of truth.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Prices change. Always confirm on the linked provider page before you buy.
+          Corrections:
+          <a href="https://github.com/lim792/ai-price-finder/issues">open an issue</a>.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

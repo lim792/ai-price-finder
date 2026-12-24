@@ -1,0 +1,296 @@
+[
+  {
+    "id": "example-chat-1__example-cloud-a",
+    "model": "Example Chat 1",
+    "model_family": "Example",
+    "category": "Text",
+    "provider": "Example Cloud A",
+    "provider_type": "Official",
+    "pricing": {
+      "unit": "per 1M tokens",
+      "input_usd": 1.2,
+      "output_usd": 4.8,
+      "cached_input_usd": 0.3,
+      "flat_usd": null,
+      "notes": "Fictional list price for layout preview."
+    },
+    "context_window_tokens": 128000,
+    "max_output_tokens": 8192,
+    "quantisation": "BF16",
+    "pricing_url": "https://example.com/cloud-a/pricing",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-chat-1__example-cloud-b",
+    "model": "Example Chat 1",
+    "model_family": "Example",
+    "category": "Text",
+    "provider": "Example Cloud B",
+    "provider_type": "Gateway",
+    "pricing": {
+      "unit": "per 1M tokens",
+      "input_usd": 0.9,
+      "output_usd": 3.6,
+      "cached_input_usd": null,
+      "flat_usd": null,
+      "notes": "Fictional gateway markup; cached input not published."
+    },
+    "context_window_tokens": 128000,
+    "max_output_tokens": 8192,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-b/pricing",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-chat-1__example-cloud-c",
+    "model": "Example Chat 1",
+    "model_family": "Example",
+    "category": "Text",
+    "provider": "Example Cloud C",
+    "provider_type": "Inference host",
+    "pricing": {
+      "unit": "per 1M tokens",
+      "input_usd": 0.55,
+      "output_usd": 2.2,
+      "cached_input_usd": 0.14,
+      "flat_usd": null,
+      "notes": "Fictional FP8 host price. Quantisation differs from the official BF16 offer."
+    },
+    "context_window_tokens": 64000,
+    "max_output_tokens": 4096,
+    "quantisation": "FP8",
+    "pricing_url": "https://example.com/cloud-c/pricing",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "example-reasoner__example-cloud-a",
+    "model": "Example Reasoner",
+    "model_family": "Example",
+    "category": "Text",
+    "provider": "Example Cloud A",
+    "provider_type": "Official",
+    "pricing": {
+      "unit": "per 1M tokens",
+      "input_usd": 2.0,
+      "output_usd": 8.0,
+      "cached_input_usd": 0.5,
+      "flat_usd": null,
+      "notes": "Fictional reasoning-model list price."
+    },
+    "context_window_tokens": 128000,
+    "max_output_tokens": 32768,
+    "quantisation": "BF16",
+    "pricing_url": "https://example.com/cloud-a/pricing",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-reasoner__example-cloud-b",
+    "model": "Example Reasoner",
+    "model_family": "Example",
+    "category": "Text",
+    "provider": "Example Cloud B",
+    "provider_type": "Gateway",
+    "pricing": {
+      "unit": "per 1M tokens",
+      "input_usd": 1.8,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": null,
+      "notes": "Fictional offer with unpublished output price, shown so incomplete rows stay unranked."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-b/pricing",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-listen__example-cloud-a",
+    "model": "Example Listen",
+    "model_family": "Example",
+    "category": "Speech-to-text",
+    "provider": "Example Cloud A",
+    "provider_type": "Official",
+    "pricing": {
+      "unit": "per minute of audio",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.006,
+      "notes": "Fictional batch transcription price."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-a/audio",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-listen__example-cloud-b",
+    "model": "Example Listen",
+    "model_family": "Example",
+    "category": "Speech-to-text",
+    "provider": "Example Cloud B",
+    "provider_type": "Inference host",
+    "pricing": {
+      "unit": "per minute of audio",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.004,
+      "notes": "Fictional host price; realtime not included."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": "FP16",
+    "pricing_url": "https://example.com/cloud-b/audio",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "example-voice__example-cloud-a",
+    "model": "Example Voice",
+    "model_family": "Example",
+    "category": "Text-to-speech",
+    "provider": "Example Cloud A",
+    "provider_type": "Official",
+    "pricing": {
+      "unit": "per 1M characters",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 15.0,
+      "notes": "Fictional standard voice price."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-a/tts",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-voice__example-cloud-c",
+    "model": "Example Voice",
+    "model_family": "Example",
+    "category": "Text-to-speech",
+    "provider": "Example Cloud C",
+    "provider_type": "Inference host",
+    "pricing": {
+      "unit": "per 1M characters",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 12.0,
+      "notes": "Fictional host price for the same voice family."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-c/tts",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-draw__example-cloud-a",
+    "model": "Example Draw",
+    "model_family": "Example",
+    "category": "Image",
+    "provider": "Example Cloud A",
+    "provider_type": "Official",
+    "pricing": {
+      "unit": "per image",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.04,
+      "notes": "Fictional 1024×1024 list price."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-a/images",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-draw__example-cloud-b",
+    "model": "Example Draw",
+    "model_family": "Example",
+    "category": "Image",
+    "provider": "Example Cloud B",
+    "provider_type": "Gateway",
+    "pricing": {
+      "unit": "per megapixel",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.025,
+      "notes": "Fictional per-megapixel price. Ranked separately from per-image offers."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-b/images",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-draw__example-cloud-c",
+    "model": "Example Draw",
+    "model_family": "Example",
+    "category": "Image",
+    "provider": "Example Cloud C",
+    "provider_type": "Inference host",
+    "pricing": {
+      "unit": "per image",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.03,
+      "notes": "Fictional per-image host price at 1024×1024."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": "FP8",
+    "pricing_url": "https://example.com/cloud-c/images",
+    "checked": "2026-12-18"
+  },
+  {
+    "id": "example-motion__example-cloud-a",
+    "model": "Example Motion",
+    "model_family": "Example",
+    "category": "Video",
+    "provider": "Example Cloud A",
+    "provider_type": "Official",
+    "pricing": {
+      "unit": "per second of video",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.08,
+      "notes": "Fictional 720p list price."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-a/video",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "example-motion__example-cloud-c",
+    "model": "Example Motion",
+    "model_family": "Example",
+    "category": "Video",
+    "provider": "Example Cloud C",
+    "provider_type": "Inference host",
+    "pricing": {
+      "unit": "per second of video",
+      "input_usd": null,
+      "output_usd": null,
+      "cached_input_usd": null,
+      "flat_usd": 0.05,
+      "notes": "Fictional host price at 720p."
+    },
+    "context_window_tokens": null,
+    "max_output_tokens": null,
+    "quantisation": null,
+    "pricing_url": "https://example.com/cloud-c/video",
+    "checked": "2026-12-24"
+  }
+]
