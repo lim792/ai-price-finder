@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>AI Price Finder — who serves each AI model cheapest</title>
     <meta
       name="description"
@@ -12,109 +13,254 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to prices</a>
 
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="wrap header-inner">
-        <div class="brand">
-          <img class="brand-mark" src="favicon.svg" width="40" height="40" alt="" />
-          <div>
-            <p class="eyebrow">Inference market board</p>
-            <h1>AI Price Finder</h1>
-            <p class="tagline">Who serves each AI model cheapest, updated daily</p>
-          </div>
+        <a class="brand" href="./">
+          <img class="brand-mark" src="favicon.svg" width="28" height="28" alt="" />
+          <span class="brand-name">AI Price Finder</span>
+        </a>
+        <nav class="header-nav" aria-label="Projects">
+          <a href="https://lim792.github.io/grok-changelog-watch/">Changelog Watch</a>
+          <a href="https://lim792.github.io/grok-polyglot-notes/">Polyglot Notes</a>
+          <a href="https://lim792.github.io/grok-fact-check-desk/">Fact Check Desk</a>
+          <a href="https://lim792.github.io/ai-model-tracker/">Model Tracker</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn projects-toggle"
+            id="projects-toggle"
+            aria-expanded="false"
+            aria-controls="projects-menu"
+          >
+            Projects
+          </button>
+          <a
+            class="icon-btn github-link"
+            href="https://github.com/lim792/ai-price-finder"
+            aria-label="View the repository on GitHub"
+          >
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.68 7.68 0 0 1 8 3.64c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              />
+            </svg>
+          </a>
         </div>
-        <div class="header-meta">
-          <p class="built-with">Built with Grok</p>
-          <p class="last-checked" id="last-checked">Last checked: loading…</p>
-        </div>
+      </div>
+      <div class="projects-menu wrap" id="projects-menu" hidden>
+        <a href="https://lim792.github.io/grok-changelog-watch/">Grok Changelog Watch</a>
+        <a href="https://lim792.github.io/grok-polyglot-notes/">Grok Polyglot Notes</a>
+        <a href="https://lim792.github.io/grok-fact-check-desk/">Grok Fact Check Desk</a>
+        <a href="https://lim792.github.io/ai-model-tracker/">AI Model Tracker</a>
+        <a href="https://lim792.github.io/ai-price-finder/" aria-current="page">AI Price Finder</a>
       </div>
     </header>
 
-    <div id="example-banner" class="example-banner" hidden>
-      <div class="wrap">
+    <div class="hero-wash" aria-hidden="true"></div>
+
+    <section class="hero wrap">
+      <p class="eyebrow-pill">Updated daily</p>
+      <h1>Who serves each AI model cheapest</h1>
+      <p class="hero-lead">
+        Compare published inference prices for DeepSeek, Kimi, GLM and more, including audio, image and video models.
+      </p>
+      <p class="hero-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="last-checked">Last checked: loading…</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span id="offer-count">Loading offers…</span>
+      </p>
+    </section>
+
+    <div id="example-banner" class="notice notice-info wrap" hidden>
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p>
         <strong>Example data.</strong>
         Live prices have not been published yet. The figures below are fictional
         and exist only so the layout can be previewed. Real offers will appear
         after the daily check writes <code>data/prices.json</code>.
-      </div>
+      </p>
     </div>
 
     <main id="main" class="wrap">
+      <section class="stats" id="stat-strip" aria-label="Catalogue summary">
+        <article class="stat-card">
+          <p class="stat-label">Offers</p>
+          <p class="stat-value" id="stat-offers">—</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Models</p>
+          <p class="stat-value" id="stat-models">—</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Providers</p>
+          <p class="stat-value" id="stat-providers">—</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Families</p>
+          <p class="stat-value" id="stat-families">—</p>
+        </article>
+      </section>
+
       <section class="strip" aria-labelledby="strip-heading">
         <div class="section-head">
           <h2 id="strip-heading">Cheapest right now</h2>
           <p>Lowest blended text price for the three headline families, using the current input:output ratio.</p>
         </div>
-        <div class="strip-grid" id="cheapest-strip"></div>
+        <div class="strip-grid" id="cheapest-strip">
+          <article class="strip-card skeleton" aria-hidden="true"></article>
+          <article class="strip-card skeleton" aria-hidden="true"></article>
+          <article class="strip-card skeleton" aria-hidden="true"></article>
+        </div>
       </section>
 
-      <section class="controls" aria-labelledby="filters-heading">
+      <section class="toolbar" aria-labelledby="filters-heading">
         <h2 id="filters-heading" class="visually-hidden">Filters</h2>
 
-        <div class="tablist" role="tablist" aria-label="Model category">
-          <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="results" data-category="All">All</button>
-          <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="results" data-category="Text">Text</button>
-          <button type="button" role="tab" id="tab-stt" aria-selected="false" aria-controls="results" data-category="Speech-to-text">Speech-to-text</button>
-          <button type="button" role="tab" id="tab-tts" aria-selected="false" aria-controls="results" data-category="Text-to-speech">Text-to-speech</button>
-          <button type="button" role="tab" id="tab-image" aria-selected="false" aria-controls="results" data-category="Image">Image</button>
-          <button type="button" role="tab" id="tab-video" aria-selected="false" aria-controls="results" data-category="Video">Video</button>
+        <div class="toolbar-search-row">
+          <label class="search-field">
+            <span class="visually-hidden">Search</span>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M11.5 10.5h-.79l-.28-.27A5.47 5.47 0 0 0 12 6.5 5.5 5.5 0 1 0 6.5 12c1.38 0 2.65-.5 3.73-1.32l.27.28v.79L14.99 16 16 14.99l-4.5-4.49ZM6.5 10.5A4 4 0 1 1 10.5 6.5 4 4 0 0 1 6.5 10.5Z"
+              />
+            </svg>
+            <input id="search" type="search" placeholder="Model, family or provider" autocomplete="off" />
+            <button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search">×</button>
+          </label>
+          <button type="button" class="btn btn-secondary filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-sheet">
+            Filters
+          </button>
         </div>
 
-        <div class="control-row">
-          <label class="field">
-            <span>Model family</span>
-            <select id="family-filter">
-              <option value="All">All families</option>
-            </select>
-          </label>
-          <label class="field grow">
-            <span>Search</span>
-            <input id="search" type="search" placeholder="Model, family or provider" autocomplete="off" />
-          </label>
-          <fieldset class="ratio-field">
-            <legend>Text blend (input:output)</legend>
-            <div class="ratio-options" role="radiogroup" aria-label="Blended price ratio">
-              <label><input type="radio" name="ratio" value="1:1" /> 1:1</label>
-              <label><input type="radio" name="ratio" value="3:1" checked /> 3:1</label>
-              <label><input type="radio" name="ratio" value="10:1" /> 10:1</label>
-              <label><input type="radio" name="ratio" value="input" /> Input only</label>
+        <div class="toolbar-backdrop" id="filter-backdrop" hidden></div>
+        <div class="toolbar-body" id="filter-sheet">
+          <div class="sheet-head">
+            <p class="toolbar-label">Filters</p>
+            <button type="button" class="btn btn-ghost" id="filters-close">Done</button>
+          </div>
+          <div class="toolbar-group">
+            <p class="toolbar-label" id="category-label">Modality</p>
+            <div class="segmented" role="tablist" aria-labelledby="category-label">
+              <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="results" data-category="All">All</button>
+              <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="results" data-category="Text">Text</button>
+              <button type="button" role="tab" id="tab-stt" aria-selected="false" aria-controls="results" data-category="Speech-to-text">Speech-to-text</button>
+              <button type="button" role="tab" id="tab-tts" aria-selected="false" aria-controls="results" data-category="Text-to-speech">Text-to-speech</button>
+              <button type="button" role="tab" id="tab-image" aria-selected="false" aria-controls="results" data-category="Image">Image</button>
+              <button type="button" role="tab" id="tab-video" aria-selected="false" aria-controls="results" data-category="Video">Video</button>
             </div>
-          </fieldset>
+          </div>
+
+          <div class="toolbar-row">
+            <label class="field">
+              <span>Model family</span>
+              <select id="family-filter">
+                <option value="All">All families</option>
+              </select>
+            </label>
+            <fieldset class="ratio-field">
+              <legend>Text blend (input:output)</legend>
+              <div class="segmented" role="radiogroup" aria-label="Blended price ratio">
+                <label class="segment">
+                  <input type="radio" name="ratio" value="1:1" />
+                  <span>1:1</span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="ratio" value="3:1" checked />
+                  <span>3:1</span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="ratio" value="10:1" />
+                  <span>10:1</span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="ratio" value="input" />
+                  <span>Input only</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <details class="method-disclosure">
+            <summary>How prices are compared</summary>
+            <ul>
+              <li>Text models are ranked by a blended price per 1M tokens. The default mix is 3 input tokens for every 1 output token.</li>
+              <li>Audio, image and video offers are ranked by flat price, and only against other offers that use the same unit.</li>
+              <li>Quantisation, context window and notes are shown because a cheaper host may not be serving the same weights.</li>
+              <li>Offers checked more than 7 days ago are marked as possibly stale. The provider’s pricing page is the source of truth.</li>
+            </ul>
+          </details>
         </div>
       </section>
 
-      <p class="status-line" id="status-line" role="status"></p>
+      <div class="filter-summary">
+        <p class="status-line" id="status-line" role="status"></p>
+        <button type="button" class="btn btn-ghost" id="reset-filters" hidden>Reset filters</button>
+      </div>
 
-      <section id="results" class="results" aria-live="polite"></section>
-
-      <section class="method" aria-labelledby="method-heading">
-        <h2 id="method-heading">How prices are compared</h2>
-        <ul>
-          <li>Text models are ranked by a blended price per 1M tokens. The default mix is 3 input tokens for every 1 output token.</li>
-          <li>Audio, image and video offers are ranked by flat price, and only against other offers that use the same unit.</li>
-          <li>Quantisation, context window and notes are shown because a cheaper host may not be serving the same weights.</li>
-          <li>Offers checked more than 7 days ago are marked as possibly stale. The provider’s pricing page is the source of truth.</li>
-        </ul>
+      <section id="results" class="results" aria-live="polite">
+        <div class="model-card skeleton-card" aria-hidden="true"></div>
+        <div class="model-card skeleton-card" aria-hidden="true"></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap">
-        <p>
-          Prices change. Always confirm on the linked provider page before you buy.
-          Corrections:
-          <a href="https://github.com/lim792/ai-price-finder/issues">open an issue</a>.
-        </p>
+      <div class="wrap footer-grid">
+        <div>
+          <h2 class="footer-heading">About this site</h2>
+          <p class="footer-name">AI Price Finder</p>
+          <p>Who serves each AI model cheapest, updated daily from official pricing pages.</p>
+          <p>Data collected by a Grok Bot routine. Site built with Grok Build.</p>
+          <p><a href="https://github.com/lim792/ai-price-finder">View the repository</a></p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Projects</h2>
+          <ul class="footer-links">
+            <li><a href="https://lim792.github.io/grok-changelog-watch/">Grok Changelog Watch</a></li>
+            <li><a href="https://lim792.github.io/grok-polyglot-notes/">Grok Polyglot Notes</a></li>
+            <li><a href="https://lim792.github.io/grok-fact-check-desk/">Grok Fact Check Desk</a></li>
+            <li><a href="https://lim792.github.io/ai-model-tracker/">AI Model Tracker</a></li>
+            <li>
+              <a href="https://lim792.github.io/ai-price-finder/" aria-current="page">
+                AI Price Finder <span class="visually-hidden">(you are here)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Data</h2>
+          <p id="footer-last-checked">Last checked: loading…</p>
+          <p>Prices change. Confirm the figure on the linked provider page before you buy.</p>
+          <p><a href="https://github.com/lim792/ai-price-finder/issues">Report an issue</a></p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Links</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/lim792">GitHub profile</a></li>
+            <li><a href="https://github.com/lim792/ai-price-finder">Repository</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 lim792 · Made with care</p>
       </div>
     </footer>
 
+    <noscript>
+      <p class="notice notice-error wrap">This comparison needs JavaScript to load prices, rank offers and run the calculator.</p>
+    </noscript>
     <script src="app.js"></script>
   </body>
 </html>

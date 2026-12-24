@@ -6,6 +6,8 @@ Live site: [https://lim792.github.io/ai-price-finder/](https://lim792.github.io/
 
 The site is plain HTML, CSS and JavaScript. There is no build step, no backend and no API keys. GitHub Pages serves the `main` branch root.
 
+The interface follows the shared light-mode design system in [`docs/DESIGN.md`](docs/DESIGN.md): Inter, hairline white cards, and a footer linking the five sibling sites.
+
 Until the first daily check writes real offers, `data/prices.json` is empty and the page shows clearly labelled example data.
 
 ## How Grok is used
