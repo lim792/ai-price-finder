@@ -18,7 +18,7 @@
     "max_output_tokens": 393216,
     "quantisation": null,
     "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__openrouter",
@@ -39,7 +39,7 @@
     "max_output_tokens": null,
     "quantisation": "MXFP4",
     "pricing_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__together-ai",
@@ -60,7 +60,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__fireworks",
@@ -81,7 +81,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fireworks.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__deepinfra",
@@ -102,7 +102,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__novita-ai",
@@ -123,7 +123,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__siliconflow",
@@ -144,7 +144,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.siliconflow.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__baseten",
@@ -165,7 +165,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__chutes",
@@ -176,9 +176,9 @@
     "provider_type": "Inference host",
     "pricing": {
       "unit": "per 1M tokens",
-      "input_usd": 0.2,
-      "output_usd": 1.05,
-      "cached_input_usd": 0.002,
+      "input_usd": 0.65,
+      "output_usd": 3.35,
+      "cached_input_usd": 0.0065,
       "flat_usd": null,
       "notes": "Confidential-compute (TEE) endpoint deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE. Rates read from Chutes' public model list that feeds this page."
     },
@@ -186,7 +186,7 @@
     "max_output_tokens": 393216,
     "quantisation": "FP8",
     "pricing_url": "https://chutes.ai/models/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-1-flash-1214__runware",
@@ -207,7 +207,7 @@
     "max_output_tokens": 393216,
     "quantisation": null,
     "pricing_url": "https://www.runware.ai/models/deepseek-v4-1-flash-1214",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__deepseek",
@@ -228,7 +228,7 @@
     "max_output_tokens": 393216,
     "quantisation": null,
     "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__openrouter",
@@ -239,17 +239,17 @@
     "provider_type": "Gateway",
     "pricing": {
       "unit": "per 1M tokens",
-      "input_usd": 0.5808,
-      "output_usd": 1.7424,
-      "cached_input_usd": 0.05808,
+      "input_usd": 0.77,
+      "output_usd": 4.3,
+      "cached_input_usd": 0.274,
       "flat_usd": null,
-      "notes": "In/out price shown on OpenRouter's model page (Alibaba Cloud Int.). Routing depends on settings."
+      "notes": "In/out price shown on OpenRouter's model page (Wafer, MXFP4). Routing depends on settings."
     },
-    "context_window_tokens": 1000000,
-    "max_output_tokens": 393216,
-    "quantisation": null,
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 943718,
+    "quantisation": "MXFP4",
     "pricing_url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__deepinfra",
@@ -270,7 +270,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__novita-ai",
@@ -291,7 +291,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__siliconflow",
@@ -312,7 +312,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.siliconflow.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__baseten",
@@ -333,7 +333,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-v4-pro-0813__chutes",
@@ -354,7 +354,7 @@
     "max_output_tokens": 393216,
     "quantisation": null,
     "pricing_url": "https://chutes.ai/models/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__moonshot-ai-kimi-api",
@@ -375,7 +375,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://platform.moonshot.ai/docs/pricing/chat",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__openrouter",
@@ -396,7 +396,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__together-ai",
@@ -417,7 +417,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__fireworks",
@@ -438,7 +438,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fireworks.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__deepinfra",
@@ -459,7 +459,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__novita-ai",
@@ -480,7 +480,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__siliconflow",
@@ -501,7 +501,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.siliconflow.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__baseten",
@@ -522,7 +522,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3-1-pro__chutes",
@@ -533,9 +533,9 @@
     "provider_type": "Inference host",
     "pricing": {
       "unit": "per 1M tokens",
-      "input_usd": 2,
-      "output_usd": 10,
-      "cached_input_usd": 0.2,
+      "input_usd": 2.7,
+      "output_usd": 13.5,
+      "cached_input_usd": 0.27,
       "flat_usd": null,
       "notes": "Confidential-compute (TEE) endpoint moonshotai/Kimi-K3.1-Pro-TEE. Rates read from Chutes' public model list that feeds this page."
     },
@@ -543,7 +543,7 @@
     "max_output_tokens": 65535,
     "quantisation": "MXFP4",
     "pricing_url": "https://chutes.ai/models/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__moonshot-ai-kimi-api",
@@ -564,7 +564,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://platform.moonshot.ai/docs/pricing/chat",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__openrouter",
@@ -585,7 +585,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://openrouter.ai/moonshotai/kimi-k3",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__together-ai",
@@ -606,7 +606,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__fireworks",
@@ -627,7 +627,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fireworks.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__deepinfra",
@@ -648,7 +648,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__novita-ai",
@@ -669,7 +669,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__siliconflow",
@@ -690,7 +690,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.siliconflow.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__baseten",
@@ -711,7 +711,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kimi-k3__chutes",
@@ -732,7 +732,7 @@
     "max_output_tokens": 65535,
     "quantisation": "MXFP4",
     "pricing_url": "https://chutes.ai/models/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__z-ai",
@@ -753,7 +753,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://docs.z.ai/guides/overview/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__openrouter",
@@ -774,7 +774,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://openrouter.ai/z-ai/glm-5.4",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__novita-ai",
@@ -795,7 +795,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__baseten",
@@ -816,7 +816,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__runware",
@@ -837,7 +837,7 @@
     "max_output_tokens": 131072,
     "quantisation": null,
     "pricing_url": "https://www.runware.ai/models/zai-glm-5-4",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__deepinfra",
@@ -858,7 +858,7 @@
     "max_output_tokens": null,
     "quantisation": "FP4",
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-4__chutes",
@@ -879,7 +879,7 @@
     "max_output_tokens": 131072,
     "quantisation": null,
     "pricing_url": "https://chutes.ai/models/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__z-ai",
@@ -900,7 +900,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://docs.z.ai/guides/overview/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__openrouter",
@@ -921,7 +921,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://openrouter.ai/z-ai/glm-5.3",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__together-ai",
@@ -942,7 +942,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__fireworks",
@@ -963,7 +963,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fireworks.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__deepinfra",
@@ -984,7 +984,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__novita-ai",
@@ -1005,7 +1005,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__siliconflow",
@@ -1026,7 +1026,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.siliconflow.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__baseten",
@@ -1047,7 +1047,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3__chutes",
@@ -1068,7 +1068,7 @@
     "max_output_tokens": 131072,
     "quantisation": null,
     "pricing_url": "https://chutes.ai/models/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__z-ai",
@@ -1089,7 +1089,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://docs.z.ai/guides/overview/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__openrouter",
@@ -1110,7 +1110,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://openrouter.ai/z-ai/glm-5.3-flash",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__together-ai",
@@ -1131,7 +1131,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__fireworks",
@@ -1152,7 +1152,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fireworks.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__deepinfra",
@@ -1173,7 +1173,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__novita-ai",
@@ -1194,7 +1194,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://novita.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__siliconflow",
@@ -1215,7 +1215,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.siliconflow.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-5-3-flash__baseten",
@@ -1236,7 +1236,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.baseten.co/pricing/",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "whisper-large-v3__groq",
@@ -1257,7 +1257,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://console.groq.com/docs/models",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "whisper-large-v3-turbo__groq",
@@ -1278,7 +1278,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://console.groq.com/docs/models",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "whisper-large-v3__together-ai",
@@ -1299,7 +1299,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "voxtral-mini-3b-2507__deepinfra",
@@ -1320,7 +1320,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-asr__deepseek",
@@ -1341,7 +1341,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kokoro-82m-tts__together-ai",
@@ -1362,7 +1362,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.together.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kokoro-tts__fal",
@@ -1383,7 +1383,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "orpheus-v1-english__groq",
@@ -1404,7 +1404,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://console.groq.com/docs/models",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "deepseek-tts__deepseek",
@@ -1425,7 +1425,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-1-schnell__fal",
@@ -1446,7 +1446,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-1-schnell__replicate",
@@ -1467,7 +1467,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://replicate.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-1-dev__fal",
@@ -1488,7 +1488,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-1-dev__replicate",
@@ -1509,7 +1509,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://replicate.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-1-1-pro__replicate",
@@ -1530,7 +1530,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://replicate.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-1-1-pro__deepinfra",
@@ -1551,7 +1551,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-2-pro__deepinfra",
@@ -1572,7 +1572,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://deepinfra.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-3-image__fal",
@@ -1593,7 +1593,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "flux-3-1-image__runware",
@@ -1614,7 +1614,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.runware.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "glm-image__z-ai",
@@ -1635,7 +1635,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://docs.z.ai/guides/overview/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kling-video__fal",
@@ -1656,7 +1656,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kling-video-v3-text-to-video-standard__fal",
@@ -1677,7 +1677,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "kling-4-5-preview__runware",
@@ -1698,7 +1698,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.runware.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "wan-3-0__fal",
@@ -1719,7 +1719,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "wan-2-1-i2v-480p__replicate",
@@ -1740,7 +1740,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://replicate.com/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "happywan__runware",
@@ -1761,7 +1761,7 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://www.runware.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   {
     "id": "veo-3-1-fast-text-to-video__fal",
@@ -1782,6 +1782,6 @@
     "max_output_tokens": null,
     "quantisation": null,
     "pricing_url": "https://fal.ai/pricing",
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   }
 ]
